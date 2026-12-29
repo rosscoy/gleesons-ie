@@ -1,16 +1,51 @@
-# React + Vite
+# Gleesons of Booterstown: website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Pitch build for Gleesons (pub, restaurant and rooms in Booterstown, Dublin).
+Preview: https://gleesons-ie.vercel.app. Not yet approved by the client, so
+brand, photos and integrations are still placeholders.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19 + Vite**: `npm run dev`, `npm run build`, `npm run lint`
+- **Tailwind CSS v3**: config in `tailwind.config.js`
+- **React Router**: routes in `src/App.jsx`
+- **Firebase** (project config in `src/firebase/config.js`):
+  - **Auth**: staff sign in at `/admin/login` (`src/contexts/AuthContext.jsx`,
+    `src/components/ProtectedRoute.jsx`)
+  - **Firestore**: menus, events, reviews, gallery, rooms and site settings.
+    Public read, signed-in write (`firestore.rules`)
+  - **Storage**: uploaded images (`storage.rules`)
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Public: Home, Sleep (rooms + room detail), Eat & Drink (menus, food corner,
+drink, book a table), Gallery, Events, About, Vouchers, Reviews, Contact,
+Privacy policy, 404.
 
-## Expanding the ESLint configuration
+Staff admin (`/admin`): menus, events, reviews, gallery, rooms and settings,
+so Gleesons can update the site without a developer.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Environment variables
+
+Copy `.env.example` to `.env.local`:
+
+- `VITE_FIREBASE_*`: Firebase web config
+- `VITE_RESDIARY_WIDGET_URL`: table booking widget (needs Gleesons' ResDiary venue)
+- `VITE_NETAFFINITY_BOOKING_URL`, `VITE_NETAFFINITY_VOUCHER_URL`: room booking
+  and gift voucher portals
+- `VITE_GOOGLE_MAPS_EMBED_URL`: contact page map
+
+Set the same values in the Vercel project settings.
+
+## Still placeholder (waiting on the client)
+
+- Contact form posts to a dummy Formspree ID (`src/components/ContactForm.jsx`)
+- Newsletter signup has no provider yet (`src/components/NewsletterSignup.jsx`)
+- ResDiary, Net Affinity and Maps values are empty
+- Photos show "coming soon" until real ones arrive
+- Brand colours, fonts and logo
+
+## Deploy
+
+Vercel, from `master`. `vercel.json` rewrites all paths to `index.html` for
+client-side routing. Firestore/Storage rules: `firebase deploy --only firestore:rules,storage`.
